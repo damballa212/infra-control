@@ -20,10 +20,10 @@
     "format": "prettier --write \"{server,contracts,scripts,tests}/**/*.ts\""
   },
   "dependencies": {
-    "@aws-sdk/client-budgets": "^3.1175.0",
-    "@aws-sdk/client-cost-explorer": "^3.1175.0",
-    "@aws-sdk/client-ec2": "^3.1175.0",
-    "@aws-sdk/client-sts": "3.1175.0",
+    "@aws-sdk/client-budgets": "^3.1179.0",
+    "@aws-sdk/client-cost-explorer": "^3.1179.0",
+    "@aws-sdk/client-ec2": "^3.1179.0",
+    "@aws-sdk/client-sts": "3.1179.0",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",
     "cookie-parser": "^1.4.7",
@@ -36,10 +36,10 @@
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/supertest": "^7.2.1",
     "@types/web-push": "^3.6.4",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "oxlint": "^1.95.0",
     "prettier": "^3.10.1",
     "supertest": "^7.3.2",
