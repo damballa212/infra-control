@@ -1,4 +1,4 @@
-FROM node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS build
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -13,7 +13,7 @@ COPY design/handoff/ui/src/contract.ts ./design/handoff/ui/src/contract.ts
 COPY design/handoff/ui/src/lib/liveState.ts design/handoff/ui/src/lib/status.ts ./design/handoff/ui/src/lib/
 RUN npm run build && npm test -- --maxWorkers=2 --testTimeout=15000
 
-FROM node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5 AS ui
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS ui
 WORKDIR /app/design/handoff
 COPY design/handoff/package.json design/handoff/package-lock.json ./
 RUN npm ci
@@ -21,7 +21,7 @@ COPY design/handoff ./
 COPY contracts /app/contracts
 RUN npm run build
 
-FROM node:24-bookworm-slim@sha256:a5f4366e834695d5f363b920c104953a535d3a9864d1bdf74566a0ebe01daee5
+FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
 ENV NODE_ENV=production PORT=17600 DATA_DIR=/data CONFIG_PATH=/run/secrets/config.json WEB_ROOT=/app/public
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends util-linux && rm -rf /var/lib/apt/lists/*
